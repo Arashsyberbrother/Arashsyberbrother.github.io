@@ -14,38 +14,16 @@ import ScrollDownIcon from "../scroll-down-icon";
 import { SiGithub } from "react-icons/si";
 import { FolderGit2 } from "lucide-react";
 import { config } from "@/data/config";
+import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 import SectionWrapper from "../ui/section-wrapper";
 
-const Blur = ({
-  animate,
-  delay,
-  children,
-}: {
-  animate: boolean;
-  delay: number;
-  children: React.ReactNode;
-}) => (animate ? <BlurIn delay={delay}>{children}</BlurIn> : <div>{children}</div>);
-
-const Box = ({
-  animate,
-  delay,
-  children,
-}: {
-  animate: boolean;
-  delay: number;
-  children: React.JSX.Element;
-}) =>
-  animate ? (
-    <BoxReveal delay={delay} width="100%">
-      {children}
-    </BoxReveal>
-  ) : (
-    <div style={{ width: "100%" }}>{children}</div>
-  );
-
 const HeroSection = () => {
   const { isLoading } = usePreloader();
+  const { isMobile } = usePerfProfile();
+
+  // On desktop wait for splash to clear; on mobile animate immediately & softly
+  const baseDelay = isMobile ? 0.05 : isLoading ? 0.35 : 0.05;
 
   return (
     <SectionWrapper
@@ -63,7 +41,7 @@ const HeroSection = () => {
         >
           <div className="flex flex-col items-center md:items-start w-full max-w-xl">
             <div className="w-full">
-              <Blur animate={!isLoading} delay={0.7}>
+              <BlurIn delay={baseDelay}>
                 <p
                   className={cn(
                     "md:self-start mt-2 font-medium text-sm sm:text-lg md:text-xl text-slate-500 dark:text-zinc-400",
@@ -72,9 +50,9 @@ const HeroSection = () => {
                 >
                   Hi, welcome to
                 </p>
-              </Blur>
+              </BlurIn>
 
-              <Blur animate={!isLoading} delay={1}>
+              <BlurIn delay={baseDelay + 0.1}>
                 <Tooltip delayDuration={300}>
                   <TooltipTrigger asChild>
                     <h1
@@ -94,9 +72,9 @@ const HeroSection = () => {
                     @Arashsyberbrother · open DevTools for a secret
                   </TooltipContent>
                 </Tooltip>
-              </Blur>
+              </BlurIn>
 
-              <Blur animate={!isLoading} delay={1.2}>
+              <BlurIn delay={baseDelay + 0.2}>
                 <p
                   className={cn(
                     "md:self-start mt-4 font-medium text-sm sm:text-base md:text-lg text-slate-500 dark:text-zinc-400",
@@ -105,54 +83,56 @@ const HeroSection = () => {
                 >
                   {config.author} · {config.tagline}
                 </p>
-              </Blur>
+              </BlurIn>
             </div>
             <div className="mt-8 flex flex-col gap-3 w-full sm:w-fit items-center md:items-start">
               <Link href="#github" className="w-full sm:w-auto">
-                <Box animate={!isLoading} delay={2}>
+                <BoxReveal delay={baseDelay + 0.3} width="100%">
                   <Button className="flex items-center justify-center gap-2 w-full">
                     <SiGithub size={20} />
                     <span>Explore GitHub Showcase</span>
                     <ArrowDownRight size={18} />
                   </Button>
-                </Box>
+                </BoxReveal>
               </Link>
-              <div className="flex flex-wrap justify-center md:justify-start gap-2.5 w-full">
-                <Link href="#contact">
-                  <Button variant={"outline"} className="overflow-hidden">
-                    Contact Me
-                  </Button>
-                </Link>
-                <div className="flex items-center gap-2">
-                  <Link
-                    href={config.social.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub Profile"
-                    className="cursor-can-hover"
-                  >
-                    <Button variant={"outline"} aria-label="GitHub Profile">
-                      <SiGithub size={20} />
+              <BlurIn delay={baseDelay + 0.4} className="w-full">
+                <div className="flex flex-wrap justify-center md:justify-start gap-2.5 w-full">
+                  <Link href="#contact">
+                    <Button variant={"outline"} className="overflow-hidden">
+                      Contact Me
                     </Button>
                   </Link>
-                  <Link
-                    href={`${config.social.github}?tab=repositories`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="GitHub Repositories"
-                    className="cursor-can-hover"
-                  >
-                    <Button variant={"outline"} aria-label="GitHub Repositories">
-                      <FolderGit2 size={20} />
-                    </Button>
-                  </Link>
-                  <Link href="/resume" aria-label="View CV">
-                    <Button variant={"outline"} aria-label="View CV">
-                      <FileText size={20} />
-                    </Button>
-                  </Link>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href={config.social.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub Profile"
+                      className="cursor-can-hover"
+                    >
+                      <Button variant={"outline"} aria-label="GitHub Profile">
+                        <SiGithub size={20} />
+                      </Button>
+                    </Link>
+                    <Link
+                      href={`${config.social.github}?tab=repositories`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub Repositories"
+                      className="cursor-can-hover"
+                    >
+                      <Button variant={"outline"} aria-label="GitHub Repositories">
+                        <FolderGit2 size={20} />
+                      </Button>
+                    </Link>
+                    <Link href="/resume" aria-label="View CV">
+                      <Button variant={"outline"} aria-label="View CV">
+                        <FileText size={20} />
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
-              </div>
+              </BlurIn>
             </div>
           </div>
         </div>

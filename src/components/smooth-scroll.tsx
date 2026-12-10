@@ -13,20 +13,19 @@ interface LenisProps {
   isInsideModal?: boolean;
 }
 
-function SmoothScroll({ children, isInsideModal = false }: LenisProps) {
-  // Re-evaluate every ScrollTrigger on each Lenis scroll frame. Otherwise Lenis
-  // smooths scrolling on its own loop while ScrollTrigger samples independently,
-  // so a fast flick jumps past a trigger's start line unevaluated and its
-  // onEnter/onLeaveBack (which drive the keyboard's active-section state) never
-  // fire — leaving section animations like the contact keycap "float" stuck.
-  const { reducedMotion } = usePerfProfile();
+function DesktopSmoothScroll({
+  children,
+  isInsideModal,
+  reducedMotion,
+}: {
+  children: React.ReactNode;
+  isInsideModal: boolean;
+  reducedMotion: boolean;
+}) {
   const lenis = useLenis(() => ScrollTrigger.update());
 
   useEffect(() => {
     if (!lenis) return;
-    // Drive Lenis from GSAP's ticker (its own RAF is off via autoRaf below) so
-    // scroll and ScrollTrigger share one clock; kill lag smoothing so a dropped
-    // frame can't skip a large scroll delta.
     const raf = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(raf);
     gsap.ticker.lagSmoothing(0);
@@ -38,17 +37,34 @@ function SmoothScroll({ children, isInsideModal = false }: LenisProps) {
       root
       autoRaf={false}
       options={{
-        duration: reducedMotion ? 0 : 2,
+        duration: reducedMotion ? 0 : 1.6,
         smoothWheel: !reducedMotion,
         prevent: (node) => {
           if (isInsideModal) return true;
-          const modalOpen = node.classList.contains("modall");
-          return modalOpen;
+          return node.classList.contains("modall");
         },
       }}
     >
       {children}
     </ReactLenis>
+  );
+}
+
+function SmoothScroll({ children, isInsideModal = false }: LenisProps) {
+  const { reducedMotion, isMobile } = usePerfProfile();
+
+  // Keep native inertial touch scrolling on mobile for maximum smoothness
+  if (isMobile) {
+    return <>{children}</>;
+  }
+
+  return (
+    <DesktopSmoothScroll
+      isInsideModal={isInsideModal}
+      reducedMotion={reducedMotion}
+    >
+      {children}
+    </DesktopSmoothScroll>
   );
 }
 

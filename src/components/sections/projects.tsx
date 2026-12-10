@@ -22,19 +22,30 @@ const ProjectsSection = () => {
     <SectionWrapper id="projects" className="max-w-7xl mx-auto min-h-fit md:min-h-[130vh] py-14 md:py-20 px-4">
       <SectionHeader id="projects" title="Projects" className="static mb-10 md:mb-16" />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        {projects.map((project) => (
-          <ProjectCard key={project.id} project={project} />
+        {projects.map((project, idx) => (
+          <ProjectCard key={project.id} project={project} index={idx} />
         ))}
       </div>
     </SectionWrapper>
   );
 };
 
-const ProjectCard = ({ project }: { project: Project }) => {
+const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
   const [isHovered, setIsHovered] = useState(false);
 
   return (
-    <div className="flex items-center justify-center">
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{
+        duration: 0.5,
+        delay: Math.min((index % 3) * 0.07, 0.21),
+        ease: [0.22, 1, 0.36, 1],
+      }}
+      whileTap={{ scale: 0.985 }}
+      className="flex items-center justify-center"
+    >
       <ResponsiveDialog>
         <ResponsiveDialogTrigger className="bg-transparent flex justify-center w-full">
           <div
@@ -144,7 +155,7 @@ const ProjectCard = ({ project }: { project: Project }) => {
 
         </ResponsiveDialogContent>
       </ResponsiveDialog>
-    </div>
+    </motion.div>
   );
 };
 

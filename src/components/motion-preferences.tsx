@@ -16,7 +16,10 @@ export default function MotionPreferences({ children }: { children: React.ReactN
   }, [ready, reducedMotion]);
 
   return (
-    <MotionConfig reducedMotion={ready ? (reducedMotion ? "always" : "never") : "user"}>
+    <MotionConfig
+      reducedMotion={ready ? (reducedMotion ? "always" : "never") : "user"}
+      transition={{ ease: [0.22, 1, 0.36, 1] }}
+    >
       {children}
     </MotionConfig>
   );

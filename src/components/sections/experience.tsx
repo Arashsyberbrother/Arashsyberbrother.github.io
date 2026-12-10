@@ -4,7 +4,6 @@ import { Badge } from "../ui/badge";
 import { cn } from "@/lib/utils";
 import SectionWrapper from "../ui/section-wrapper";
 import { motion } from "motion/react";
-import { usePreloader } from "../preloader";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 const ExperienceSection = () => {
@@ -42,19 +41,16 @@ const ExperienceCard = ({
   experience: (typeof EXPERIENCE)[0];
   index: number;
 }) => {
-  const { isLoading } = usePreloader();
   return (
-    // under preloader: no hidden start style so server html shows the text; remount -> reveal as before
     <motion.div
-      key={isLoading ? "static" : "reveal"}
-      initial={isLoading ? false : { opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{
-        duration: 0.4,
-        delay: index * 0.1,
-        ease: "easeOut",
+        duration: 0.55,
+        delay: index * 0.08,
+        ease: [0.22, 1, 0.36, 1],
       }}
-      viewport={{ once: true, margin: "-50px" }}
+      viewport={{ once: true, amount: 0.12 }}
     >
       <Card
         className={cn(
