@@ -19,8 +19,8 @@ import ScrollingPreview from "../scrolling-preview";
 
 const ProjectsSection = () => {
   return (
-    <SectionWrapper id="projects" className="max-w-7xl mx-auto md:min-h-[130vh] px-4">
-      <SectionHeader id="projects" title="Projects" />
+    <SectionWrapper id="projects" className="max-w-7xl mx-auto min-h-fit md:min-h-[130vh] py-14 md:py-20 px-4">
+      <SectionHeader id="projects" title="Projects" className="static mb-10 md:mb-16" />
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {projects.map((project) => (
           <ProjectCard key={project.id} project={project} />

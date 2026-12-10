@@ -1,11 +1,13 @@
 const config = {
-  title: "Arash Mohammadrezaei | Computational Nuclear Engineering & AI",
+  siteName: "Mrarashdop",
+  title: "Mrarashdop",
   description: {
-    long: "Portfolio and GitHub showcase of Arash Mohammadrezaei (Arashsyberbrother) — undergraduate researcher in computational nuclear engineering, reactor physics, physics-informed machine learning, and computer vision.",
+    long: "Mrarashdop — Portfolio and GitHub showcase of Arash Mohammadrezaei (Arashsyberbrother): computational nuclear engineering, reactor physics, physics-informed machine learning, and computer vision.",
     short:
-      "Interactive 3D portfolio & GitHub showcase of Arash Mohammadrezaei (Arashsyberbrother).",
+      "Mrarashdop — Interactive 3D portfolio & GitHub showcase of Arash Mohammadrezaei.",
   },
   keywords: [
+    "Mrarashdop",
     "Arash Mohammadrezaei",
     "Arashsyberbrother",
     "Computational Nuclear Engineering",

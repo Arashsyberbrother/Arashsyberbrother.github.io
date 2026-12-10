@@ -24,7 +24,7 @@ export function GET() {
   );
 
   const body = [
-    `# ${config.author}`,
+    `# ${config.siteName} (${config.author})`,
     "",
     `> ${config.tagline}`,
     "",

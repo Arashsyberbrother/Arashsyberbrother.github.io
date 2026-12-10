@@ -244,12 +244,12 @@ export default function GithubShowcaseSection() {
   };
 
   return (
-    <SectionWrapper id="github" className="max-w-7xl mx-auto py-24 px-4">
+    <SectionWrapper id="github" className="max-w-7xl mx-auto py-14 md:py-24 px-4">
       <SectionHeader
         id="github"
         title="GitHub Showcase"
         desc="Live repositories, scientific solvers, and open-source engineering"
-        className="static mb-12"
+        className="static mb-8 md:mb-12"
       />
 
       {/* Profile Summary Banner */}
@@ -383,12 +383,13 @@ export default function GithubShowcaseSection() {
           return (
             <motion.div
               key={repo.id}
+              className="min-w-0"
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.35, delay: Math.min(idx * 0.05, 0.3) }}
             >
-              <Card className="h-full flex flex-col justify-between border-border/70 bg-card/70 backdrop-blur-sm hover:border-primary/40 transition-colors">
+              <Card className="h-full overflow-hidden flex flex-col justify-between border-border/70 bg-card/70 backdrop-blur-sm hover:border-primary/40 transition-colors">
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between gap-2">
                     <Link
@@ -415,7 +416,7 @@ export default function GithubShowcaseSection() {
                     {repo.description || "Open-source engineering repository."}
                   </p>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-border/50 text-xs font-mono text-muted-foreground">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-border/50 text-xs font-mono text-muted-foreground">
                     <div className="flex items-center gap-3">
                       <span className="flex items-center gap-1.5">
                         <span

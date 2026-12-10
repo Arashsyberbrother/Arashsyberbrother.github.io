@@ -82,10 +82,14 @@ body {
      utility keep their own weight. */
   html {
     font-weight: 500;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
+    max-width: 100%;
   }
 
   /* Headings use the display font (--font-display, Unbounded). Body and

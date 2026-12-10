@@ -48,27 +48,29 @@ const HeroSection = () => {
   const { isLoading } = usePreloader();
 
   return (
-    <SectionWrapper id="hero" className={cn("relative w-full h-screen")}>
+    <SectionWrapper
+      id="hero"
+      className={cn("relative w-full min-h-[100dvh] md:h-screen")}
+    >
       <div className="grid md:grid-cols-2">
         <div
           className={cn(
-            "h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
+            "min-h-[calc(100dvh-3rem)] md:h-[calc(100dvh-4rem)] z-[2]",
             "col-span-1",
-            "flex flex-col justify-start md:justify-center items-center md:items-start",
-            "pt-28 sm:pb-16 md:p-20 lg:p-24 xl:p-28"
+            "flex flex-col justify-center items-center md:items-start text-center md:text-left",
+            "px-5 pt-24 pb-20 sm:px-8 md:p-20 lg:p-24 xl:p-28"
           )}
         >
-          <div className="flex flex-col">
-            <div>
+          <div className="flex flex-col items-center md:items-start w-full max-w-xl">
+            <div className="w-full">
               <Blur animate={!isLoading} delay={0.7}>
                 <p
                   className={cn(
-                    "md:self-start mt-4 font-medium text-md text-slate-500 dark:text-zinc-400",
-                    "cursor-default sm:text-xl md:text-xl whitespace-nowrap bg-clip-text"
+                    "md:self-start mt-2 font-medium text-sm sm:text-lg md:text-xl text-slate-500 dark:text-zinc-400",
+                    "cursor-default bg-clip-text"
                   )}
                 >
-                  Hi, I am
-                  <br className="md:hidden" />
+                  Hi, welcome to
                 </p>
               </Blur>
 
@@ -77,14 +79,12 @@ const HeroSection = () => {
                   <TooltipTrigger asChild>
                     <h1
                       className={cn(
-                        "-ml-[6px] leading-none text-transparent text-slate-800 text-left",
-                        "font-bold text-6xl md:text-7xl lg:text-8xl",
+                        "md:-ml-[4px] mt-1 leading-none text-transparent text-slate-800 text-center md:text-left",
+                        "font-bold text-4xl sm:text-6xl md:text-7xl lg:text-8xl break-words",
                         "cursor-default text-edge-outline font-display"
                       )}
                     >
-                      Arash
-                      <br className="md:block" />
-                      Mohammadrezaei
+                      {config.siteName}
                     </h1>
                   </TooltipTrigger>
                   <TooltipContent
@@ -99,31 +99,31 @@ const HeroSection = () => {
               <Blur animate={!isLoading} delay={1.2}>
                 <p
                   className={cn(
-                    "md:self-start md:mt-4 font-medium text-sm sm:text-lg md:text-xl text-slate-500 dark:text-zinc-400",
-                    "cursor-default bg-clip-text max-w-xl"
+                    "md:self-start mt-4 font-medium text-sm sm:text-base md:text-lg text-slate-500 dark:text-zinc-400",
+                    "cursor-default bg-clip-text max-w-xl leading-relaxed"
                   )}
                 >
-                  {config.tagline}
+                  {config.author} · {config.tagline}
                 </p>
               </Blur>
             </div>
-            <div className="mt-8 flex flex-col gap-3 w-fit">
-              <Link href="#github" className="flex-1">
+            <div className="mt-8 flex flex-col gap-3 w-full sm:w-fit items-center md:items-start">
+              <Link href="#github" className="w-full sm:w-auto">
                 <Box animate={!isLoading} delay={2}>
-                  <Button className="flex items-center gap-2 w-full">
+                  <Button className="flex items-center justify-center gap-2 w-full">
                     <SiGithub size={20} />
                     <span>Explore GitHub Showcase</span>
                     <ArrowDownRight size={18} />
                   </Button>
                 </Box>
               </Link>
-              <div className="md:self-start flex gap-3">
+              <div className="flex flex-wrap justify-center md:justify-start gap-2.5 w-full">
                 <Link href="#contact">
-                  <Button variant={"outline"} className="block w-full overflow-hidden">
+                  <Button variant={"outline"} className="overflow-hidden">
                     Contact Me
                   </Button>
                 </Link>
-                <div className="flex items-center h-full gap-2">
+                <div className="flex items-center gap-2">
                   <Link
                     href={config.social.github}
                     target="_blank"
@@ -132,7 +132,7 @@ const HeroSection = () => {
                     className="cursor-can-hover"
                   >
                     <Button variant={"outline"} aria-label="GitHub Profile">
-                      <SiGithub size={22} />
+                      <SiGithub size={20} />
                     </Button>
                   </Link>
                   <Link
@@ -143,12 +143,12 @@ const HeroSection = () => {
                     className="cursor-can-hover"
                   >
                     <Button variant={"outline"} aria-label="GitHub Repositories">
-                      <FolderGit2 size={22} />
+                      <FolderGit2 size={20} />
                     </Button>
                   </Link>
                   <Link href="/resume" aria-label="View CV">
                     <Button variant={"outline"} aria-label="View CV">
-                      <FileText size={22} />
+                      <FileText size={20} />
                     </Button>
                   </Link>
                 </div>
@@ -156,9 +156,9 @@ const HeroSection = () => {
             </div>
           </div>
         </div>
-        <div className="grid col-span-1"></div>
+        <div className="hidden md:grid col-span-1"></div>
       </div>
-      <div className="absolute bottom-10 left-[50%] translate-x-[-50%]">
+      <div className="absolute bottom-6 md:bottom-10 left-[50%] translate-x-[-50%]">
         <ScrollDownIcon />
       </div>
     </SectionWrapper>

@@ -1,9 +1,9 @@
 import ResumeView from "./resume-view";
 
 export const metadata = {
-  title: "CV | Arash Mohammadrezaei",
+  title: "CV | Mrarashdop",
   description:
-    "Curriculum Vitae of Arash Mohammadrezaei (@Arashsyberbrother) — Computational Nuclear Engineering & Scientific Computing.",
+    "Curriculum Vitae of Arash Mohammadrezaei (@Arashsyberbrother) — Mrarashdop.",
 };
 
 export default function ResumePage() {

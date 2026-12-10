@@ -17,7 +17,7 @@ export default function AppOverlays() {
   // The résumé route disables the elastic cursor (keeps the particle bg).
   const isResume = pathname?.startsWith("/resume") ?? false;
 
-  const { particleCount, maxDpr, disableDecorative } = usePerfProfile();
+  const { particleCount, maxDpr, disableDecorative, isMobile } = usePerfProfile();
 
   return (
     <>
@@ -28,11 +28,11 @@ export default function AppOverlays() {
           maxDpr={maxDpr}
         />
       )}
-      {isHome && <RemoteCursors />}
-      {!disableDecorative && <EasterEggs />}
-      {!isResume && !disableDecorative && <ElasticCursor />}
-      {isHome && <RadialMenu />}
-      {isHome && <MotionNudge />}
+      {isHome && !isMobile && <RemoteCursors />}
+      {!disableDecorative && !isMobile && <EasterEggs />}
+      {!isResume && !disableDecorative && !isMobile && <ElasticCursor />}
+      {isHome && !isMobile && <RadialMenu />}
+      {isHome && !isMobile && <MotionNudge />}
       <DomainNotice />
       <Analytics />
     </>

@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const post = getBlogPost(slug);
   if (!post) notFound();
   return {
-    title: `${post.metadata.title} | Portfolio`,
+    title: `${post.metadata.title} | Mrarashdop`,
     description: post.metadata.summary,
   };
 }

@@ -10,14 +10,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 const ExperienceSection = () => {
   return (
     <SectionWrapper
-      className="flex flex-col items-center justify-center min-h-[120vh] py-20"
+      className="flex flex-col items-center justify-center min-h-fit md:min-h-[120vh] py-14 md:py-20"
     >
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
         <SectionHeader
           id="experience"
           title="Experience"
-          desc="My professional journey."
-          className="mb-12 md:mb-20 mt-0"
+          desc="My research & engineering journey."
+          className="mb-10 md:mb-20 mt-0"
         />
 
         <div className="flex flex-col gap-8 md:gap-12 relative">

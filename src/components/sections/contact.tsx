@@ -14,22 +14,31 @@ import SectionWrapper from "../ui/section-wrapper";
 
 const ContactSection = () => {
   return (
-    <SectionWrapper id="contact" className="min-h-screen max-w-7xl mx-auto ">
-      <SectionHeader id='contact' className="relative mb-14" title={
-        <>
-          LET&apos;S WORK <br />
-          TOGETHER
-        </>} />
-      <div className="grid grid-cols-1 md:grid-cols-2 z-[9999] mx-4">
-        <Card className="min-w-7xl bg-white/70 dark:bg-black/70 backdrop-blur-sm rounded-xl mt-10 md:mt-20">
+    <SectionWrapper
+      id="contact"
+      className="min-h-fit md:min-h-screen max-w-7xl mx-auto py-16 md:py-20 px-4"
+    >
+      <SectionHeader
+        id="contact"
+        className="relative mb-10 md:mb-14"
+        title={
+          <>
+            LET&apos;S WORK <br />
+            TOGETHER
+          </>
+        }
+      />
+      <div className="grid grid-cols-1 md:grid-cols-2 z-[9999]">
+        <Card className="w-full max-w-2xl bg-white/70 dark:bg-black/70 backdrop-blur-sm rounded-xl mt-4 md:mt-14">
           <CardHeader>
-            <CardTitle className="text-4xl">Contact Form</CardTitle>
-            <CardDescription>
+            <CardTitle className="text-2xl sm:text-4xl">Contact Form</CardTitle>
+            <CardDescription className="break-words">
               Please contact me directly at{" "}
               <a
                 target="_blank"
+                rel="noopener noreferrer"
                 href={`mailto:${config.email}`}
-                className="text-gray-200 cursor-can-hover rounded-lg"
+                className="text-foreground underline underline-offset-4 cursor-can-hover rounded-lg"
               >
                 {config.email.replace(/@/g, "(at)")}
               </a>{" "}
@@ -44,4 +53,5 @@ const ContactSection = () => {
     </SectionWrapper>
   );
 };
+
 export default ContactSection;

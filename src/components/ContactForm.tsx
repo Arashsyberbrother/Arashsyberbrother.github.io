@@ -64,7 +64,7 @@ const ContactForm = () => {
 
   return (
     <form
-      className="min-w-7xl mx-auto sm:mt-4"
+      className="w-full mx-auto sm:mt-4"
       onSubmit={handleSubmit}
       aria-busy={loading}
     >

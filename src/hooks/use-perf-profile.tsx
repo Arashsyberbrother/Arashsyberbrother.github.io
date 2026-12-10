@@ -151,10 +151,10 @@ export function usePerfProfile(): PerfProfile {
     // Data Saver. Viewport size (a real media query) just scales quality down;
     // it never removes the scene. No capability heuristics — see detectSaveData.
     const lowEnd = saveData;
-    const disable3D = reducedMotion || saveData;
-    const disableDecorative = reducedMotion;
-    const particleCount = disableDecorative ? 0 : isMobile ? 30 : 100;
-    const maxDpr = isMobile ? 1.5 : 2;
+    const disable3D = reducedMotion || saveData || (isMobile && motionPref !== "on");
+    const disableDecorative = reducedMotion || isMobile;
+    const particleCount = disableDecorative ? 0 : 100;
+    const maxDpr = isMobile ? 1.25 : 2;
     return {
       reducedMotion,
       rawReducedMotion,

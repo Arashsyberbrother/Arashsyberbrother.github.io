@@ -53,7 +53,7 @@ function Preloader({ children, disabled = false }: PreloaderProps) {
   // reduced-motion devices that scene is never loaded, so its onLoad (which
   // normally dismisses the splash) never fires — bypass immediately instead of
   // leaving the page stuck behind the loader.
-  const { disable3D, ready: perfReady } = usePerfProfile();
+  const { disable3D, isMobile, ready: perfReady } = usePerfProfile();
 
   const bypassLoading = useCallback(() => {
     loadingTween.current?.progress(0.99).kill();
@@ -62,8 +62,12 @@ function Preloader({ children, disabled = false }: PreloaderProps) {
   }, []);
 
   useEffect(() => {
-    if (perfReady && disable3D) bypassLoading();
-  }, [perfReady, disable3D, bypassLoading]);
+    if (typeof window !== "undefined" && window.innerWidth <= 768) {
+      bypassLoading();
+      return;
+    }
+    if (perfReady && (disable3D || isMobile)) bypassLoading();
+  }, [perfReady, disable3D, isMobile, bypassLoading]);
   const loadingPercentRef = useRef<{ value: number }>({ value: 0 });
   useEffect(() => {
     if (skip) return;
