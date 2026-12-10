@@ -1,0 +1,23 @@
+---
+title: "Verifying Reactor Kinetics & Neutron Diffusion Solvers"
+publishedAt: "2026-12-01"
+summary: "Notes on verifying 7-ODE Point Reactor Kinetics and 1D Neutron Diffusion solvers against exact analytical benchmarks."
+author: "Arash Mohammadrezaei"
+tags: ["nuclear-engineering", "reactor-physics", "numerical-methods", "python"]
+---
+
+# Verifying Reactor Kinetics & Neutron Diffusion Solvers
+
+Scientific simulation software is only as trustworthy as its verification suite. Across my open-source repositories on [GitHub](https://github.com/Arashsyberbrother), every solver is paired with closed-form analytical or high-resolution numerical reference benchmarks.
+
+## 1. Point Reactor Kinetics (PRKE)
+
+In `reactor-point-kinetics-transient-analysis`, stiff delayed-neutron dynamics across 6 Keepin U-235 precursor groups span orders of magnitude in timescales. Implicit integrators (BDF2, Crank–Nicolson, and Backward Euler) preserve stability and match the exact analytical **Inhour equation** across 55 automated `pytest` checks.
+
+## 2. 1D Neutron Diffusion Criticality
+
+In `neutron-diffusion-reactor-simulator`, spatial discretization of bare and reflected slab cores achieves verified second-order convergence ($p = 2.000$) and captures `+4641.1 pcm` reflector savings with `22.0%` core power flattening.
+
+## 3. Physics-Informed Neural Networks (PINNs)
+
+In `physics-informed-neural-network-lab`, PyTorch PINNs trained on PDE residuals are systematically compared against both closed-form Fourier solutions and Crank–Nicolson FDM baselines on a $101 \times 101$ grid.
