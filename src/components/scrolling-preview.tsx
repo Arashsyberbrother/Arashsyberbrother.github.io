@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useInView } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
 
@@ -18,8 +18,8 @@ const FALLBACK_BG = "linear-gradient(135deg, #1e293b, #0f172a)";
 
 /**
  * Card preview: a screenshot floating over a wallpaper. Tall landing pages pan
- * on hover and smoothly return to top on mouse leave; normal (landscape/square)
- * screenshots are shown "cover", centered.
+ * smoothly using GPU-composited translateY on hover (desktop) or while in view
+ * on touch devices; normal screenshots are shown "cover", centered.
  */
 const ScrollingPreview = ({
   src,
@@ -32,8 +32,9 @@ const ScrollingPreview = ({
   bg?: string;
   isHovered?: boolean;
 }) => {
-  const { reducedMotion: reduceMotion } = usePerfProfile();
+  const { reducedMotion: reduceMotion, isMobile } = usePerfProfile();
   const viewportRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(viewportRef, { amount: 0.45 });
   const [scrollPx, setScrollPx] = useState(0);
   const [bgReady, setBgReady] = useState(false);
 
@@ -44,9 +45,8 @@ const ScrollingPreview = ({
       const vp = viewportRef.current;
       if (cancelled || !vp || !img.naturalWidth) return;
       const ratio = img.naturalHeight / img.naturalWidth;
-      const displayedHeight = vp.clientWidth * ratio; // height at bg-size "100% auto"
+      const displayedHeight = vp.clientWidth * ratio;
       const overflow = displayedHeight - vp.clientHeight;
-      // Only pages meaningfully taller than the frame pan; the rest go "cover".
       setScrollPx(overflow > vp.clientHeight * MIN_SCROLL_OVERFLOW ? overflow : 0);
     };
     img.onload = compute;
@@ -59,8 +59,6 @@ const ScrollingPreview = ({
     };
   }, [src]);
 
-  // Preload the wallpaper so a missing/404 file falls back to the gradient
-  // instead of rendering a broken background.
   useEffect(() => {
     if (!bg) {
       setBgReady(false);
@@ -77,9 +75,9 @@ const ScrollingPreview = ({
   }, [bg]);
 
   const scrolls = scrollPx > 0;
-  const animate = !reduceMotion && scrolls;
-
-  const pan = scrollPx / PAN_SPEED;
+  const canAnimate = !reduceMotion && scrolls;
+  const pan = Math.max(scrollPx / PAN_SPEED, 1.2);
+  const shouldTouchPan = canAnimate && isMobile && isInView;
 
   return (
     <div
@@ -87,7 +85,7 @@ const ScrollingPreview = ({
       role="img"
       aria-label={alt}
     >
-      {/* wallpaper background (falls back to a gradient when `bg` is absent) */}
+      {/* wallpaper background */}
       <div
         style={{
           position: "absolute",
@@ -116,32 +114,40 @@ const ScrollingPreview = ({
           border: "1px solid rgba(255,255,255,0.18)",
         }}
       >
-        <motion.div
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage: `url("${src}")`,
-            // Tall pages fill width and pan; normal images cover the frame.
-            backgroundSize: scrolls ? "100% auto" : "cover",
-            backgroundRepeat: "no-repeat",
-            backgroundPosition: scrolls ? "50% 0%" : "center",
-          }}
+        <motion.img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          draggable={false}
+          className={
+            scrolls
+              ? "block w-full h-auto max-w-none select-none will-change-transform"
+              : "block w-full h-full object-cover object-center select-none"
+          }
+          initial={{ y: 0 }}
           animate={
-            animate
-              ? {
-                  backgroundPosition: isHovered ? "50% 100%" : "50% 0%",
-                }
-              : { backgroundPosition: scrolls ? "50% 0%" : "center" }
+            shouldTouchPan
+              ? { y: [0, -scrollPx, 0] }
+              : canAnimate
+                ? { y: isHovered ? -scrollPx : 0 }
+                : { y: 0 }
           }
           transition={
-            animate
+            shouldTouchPan
               ? {
-                  duration: isHovered
-                    ? pan
-                    : Math.min(Math.max(pan * 0.35, 0.4), 0.75),
-                  ease: isHovered ? "linear" : [0.25, 1, 0.5, 1],
+                  duration: Math.max(pan * 1.4, 3.6),
+                  repeat: Infinity,
+                  repeatDelay: 0.8,
+                  ease: "easeInOut",
                 }
-              : { duration: 0 }
+              : canAnimate
+                ? {
+                    duration: isHovered
+                      ? pan
+                      : Math.min(Math.max(pan * 0.35, 0.4), 0.75),
+                    ease: isHovered ? "linear" : [0.25, 1, 0.5, 1],
+                  }
+                : { duration: 0 }
           }
         />
       </div>

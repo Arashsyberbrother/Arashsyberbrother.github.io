@@ -13,9 +13,9 @@ import { useSceneStatus } from "@/lib/scene-health";
 const SOFT_EASE = [0.22, 1, 0.36, 1] as const;
 
 const SkillsSection = () => {
-  const { disable3D, ready, reducedMotion } = usePerfProfile();
+  const { disable3D, isMobile, ready, reducedMotion } = usePerfProfile();
   const sceneStatus = useSceneStatus();
-  const showGrid = !ready || disable3D || sceneStatus !== "ready";
+  const showGrid = isMobile || !ready || disable3D || sceneStatus !== "ready";
   const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
 
   useEffect(() => {
@@ -50,7 +50,7 @@ const SkillsSection = () => {
                 exit={{ opacity: 0, y: -6, scale: 0.98 }}
                 transition={{ duration: 0.28, ease: SOFT_EASE }}
                 style={{ borderColor: selectedSkill.color }}
-                className="rounded-xl border bg-secondary/40 backdrop-blur-md px-4 py-3 text-center shadow-md"
+                className="rounded-xl border bg-card/95 md:bg-secondary/40 md:backdrop-blur-md px-4 py-3 text-center shadow-md"
               >
                 <p className="font-display text-sm font-bold text-foreground">
                   {selectedSkill.label}
@@ -84,7 +84,7 @@ const SkillsSection = () => {
               whileInView={
                 showGrid ? { opacity: 1, y: 0, scale: 1 } : undefined
               }
-              viewport={{ once: true, amount: 0.08 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{
                 duration: 0.45,
                 delay: Math.min((idx % 6) * 0.04, 0.24),
@@ -103,9 +103,9 @@ const SkillsSection = () => {
               className={cn(
                 "pointer-events-auto cursor-pointer select-none",
                 "group relative flex flex-col items-center justify-center gap-2.5 overflow-hidden rounded-2xl p-4 sm:p-5",
-                "border bg-secondary/20 backdrop-blur-sm",
+                "border bg-card/90 md:bg-card/70 md:backdrop-blur-sm",
                 isSelected
-                  ? "border-[var(--skill)] bg-secondary/45 shadow-[0_10px_30px_-10px_var(--skill)]"
+                  ? "border-[var(--skill)] bg-card shadow-[0_10px_30px_-10px_var(--skill)]"
                   : "border-border/60",
                 "transition-[transform,border-color,background-color,box-shadow] duration-300 ease-out",
                 "hover:-translate-y-1 hover:border-[var(--skill)] hover:bg-secondary/40",
@@ -114,18 +114,26 @@ const SkillsSection = () => {
             >
               <span
                 aria-hidden
-                style={{ background: "var(--skill)" }}
-                className="pointer-events-none absolute -top-6 h-16 w-16 rounded-full opacity-25 blur-2xl transition-opacity duration-300 group-hover:opacity-70"
+                style={{
+                  background:
+                    "radial-gradient(circle, var(--skill) 0%, transparent 72%)",
+                }}
+                className="pointer-events-none absolute -top-6 h-20 w-20 rounded-full opacity-20 md:opacity-25 transition-opacity duration-300 group-hover:opacity-60"
               />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={skill.icon}
-                alt={skill.label}
-                width={40}
-                height={40}
-                loading="lazy"
-                className="relative size-8 sm:size-10 object-contain drop-shadow-sm transition-transform duration-300 ease-out group-hover:scale-110"
-              />
+              <div
+                style={{ backgroundColor: skill.keyboardColor ?? skill.color }}
+                className="relative flex size-10 sm:size-11 items-center justify-center rounded-xl shadow-sm ring-1 ring-black/10 dark:ring-white/15 transition-transform duration-300 ease-out group-hover:scale-110"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={skill.icon}
+                  alt={skill.label}
+                  width={28}
+                  height={28}
+                  loading="lazy"
+                  className="size-6 sm:size-7 object-contain"
+                />
+              </div>
               <span className="relative text-center text-xs font-medium text-foreground/85 transition-colors group-hover:text-foreground">
                 {skill.label}
               </span>

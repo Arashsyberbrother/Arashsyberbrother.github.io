@@ -57,6 +57,7 @@ export function createKeyboardMotion(
   const keyTweens: gsap.core.Tween[] = [];
   let counterWanted = false;
   let counterEnabled = false;
+  let externalSuspended = false;
   const showCounter = (visible: boolean) => {
     counterWanted = visible;
     api.setNodeVisible(scene.counterId, visible && counterEnabled);
@@ -75,11 +76,26 @@ export function createKeyboardMotion(
   };
   const pose = () => {
     const mobile = window.innerWidth < 768;
-    const fit = Math.min(1, window.innerWidth / window.innerHeight * 1.05);
+    const rawFit = (window.innerWidth / window.innerHeight) * 1.05;
+    const fit = mobile
+      ? Math.min(1, Math.max(0.62, rawFit * 1.28))
+      : Math.min(1, rawFit);
     const [centerX, centerY, centerZ] = scene.document.camera.target;
-    const size = fit * (section === "hero" ? 0.8 : section === "contact" ? 0.75 : section === "skills" ? (mobile ? 0.88 : 1.05) : 0.95);
+    const size =
+      fit *
+      (section === "hero"
+        ? mobile
+          ? 0.66
+          : 0.8
+        : section === "contact"
+          ? 0.75
+          : section === "skills"
+            ? mobile
+              ? 0.88
+              : 1.05
+            : 0.95);
     const right = !mobile && section === "hero" ? 2.5 : !mobile && section === "contact" ? 3.8 : 0;
-    const up = mobile && section === "hero" ? -1.8 : section === "contact" ? -0.8 : 0;
+    const up = mobile && section === "hero" ? -3.45 : section === "contact" ? -0.8 : 0;
     return {
       // The placement origin is the keyboard's geometry center, independent of its labels.
       position: {
@@ -165,9 +181,9 @@ export function createKeyboardMotion(
     onVisibility();
   };
   const onVisibility = () => {
-    const hidden = document.hidden;
-    api.setPaused(hidden);
-    [...loops, ...sectionTweens, ...revealTweens, ...pending, ...keyTweens].forEach((t) => t.paused(hidden));
+    const paused = document.hidden || externalSuspended;
+    api.setPaused(paused);
+    [...loops, ...sectionTweens, ...revealTweens, ...pending, ...keyTweens].forEach((t) => t.paused(paused));
   };
   const syncSection = () => {
     let next: KeyboardSection = "hero";
@@ -193,6 +209,11 @@ export function createKeyboardMotion(
   document.addEventListener("visibilitychange", onVisibility);
   api.setNodeVisible(scene.boardId, false);
   return {
+    setSuspended(suspended: boolean) {
+      if (disposed || suspended === externalSuspended) return;
+      externalSuspended = suspended;
+      onVisibility();
+    },
     // hide until socket connected + counts received
     setCounterEnabled(enabled: boolean) {
       if (disposed || enabled === counterEnabled) return;
@@ -209,17 +230,19 @@ export function createKeyboardMotion(
       revealTweens.push(gsap.to(revealScale, { value: 1, duration: 1.5, ease: "elastic.out(1,0.6)",
         onUpdate: () => { setTransform(scene.revealId, { scale: [revealScale.value, revealScale.value, revealScale.value] }); },
       }));
+      const mobileView = window.innerWidth < 768;
+      const revealBaseDelay = mobileView ? 0.15 : 0.9;
+      const revealStep = mobileView ? 0.025 : 0.07;
       if (section !== "contact") scene.keys.forEach((key, index) => {
         const offset = keyRevealOffsets[index];
-        // Original reveal: 900ms wait, 70ms per key, then a 100ms hold before dropping.
         offset.y = (200 - 50) / 296.741333;
         api.setNodeVisible(key.motionId, false);
         applyKey(index);
-        revealTweens.push(gsap.delayedCall(0.9 + index * 0.07, () => {
+        revealTweens.push(gsap.delayedCall(revealBaseDelay + index * revealStep, () => {
           api.setNodeVisible(key.motionId, true);
         }));
-        revealTweens.push(gsap.to(offset, { y: 0, delay: 1 + index * 0.07,
-          duration: 0.5, ease: "bounce.out", onUpdate: () => { applyKey(index); } }));
+        revealTweens.push(gsap.to(offset, { y: 0, delay: revealBaseDelay + 0.08 + index * revealStep,
+          duration: mobileView ? 0.35 : 0.5, ease: "bounce.out", onUpdate: () => { applyKey(index); } }));
       });
       onVisibility();
     },

@@ -1,9 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 const ScrollDownIcon = () => {
   const [show, setShow] = useState(true);
+  const { reducedMotion } = usePerfProfile();
   useEffect(() => {
     if (typeof window === "undefined") return;
 
@@ -16,22 +18,30 @@ const ScrollDownIcon = () => {
     <AnimatePresence>
       {show && (
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={{ opacity: 1 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-          className="w-fit min-h-[50px] p-1 border-2 rounded-full border-gray-500 dark:border-white "
+          transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
+          className="w-fit min-h-[50px] p-1 border-2 rounded-full border-slate-600 dark:border-white/80 bg-background/40"
         >
           <motion.div
-            initial={{ y: 0 }}
-            animate={{ y: [0, 25], opacity: [1, 0] }}
-            transition={{
-              duration: 1,
-              ease: "easeOut",
-              repeat: Infinity,
-              repeatDelay: 1,
-            }}
-            className="w-3 h-3 rounded-full bg-gray-500 dark:bg-white"
+            data-testid="scroll-down-dot"
+            initial={{ y: 0, opacity: 0.95 }}
+            animate={
+              reducedMotion
+                ? { y: 0, opacity: 0.9 }
+                : { y: [0, 22, 0], opacity: [0.95, 0.35, 0.95] }
+            }
+            transition={
+              reducedMotion
+                ? { duration: 0 }
+                : {
+                    duration: 1.8,
+                    ease: "easeInOut",
+                    repeat: Infinity,
+                  }
+            }
+            className="w-3 h-3 rounded-full bg-slate-700 dark:bg-white"
           />
         </motion.div>
       )}

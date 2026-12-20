@@ -21,20 +21,29 @@ const steps = [
 export default function Index() {
   const { isLoading, loadingPercent } = usePreloader();
   const [index, setIndex] = useState(0);
-  const [dimension, setDimension] = useState({ width: 0, height: 0 });
+  const [dimension, setDimension] = useState(() =>
+    typeof window !== "undefined"
+      ? { width: window.innerWidth, height: window.innerHeight }
+      : { width: 0, height: 0 }
+  );
 
   useEffect(() => {
-    setDimension({ width: window.innerWidth, height: window.innerHeight });
+    const updateSize = () =>
+      setDimension({ width: window.innerWidth, height: window.innerHeight });
+    updateSize();
+    window.addEventListener("resize", updateSize);
+    return () => window.removeEventListener("resize", updateSize);
   }, []);
 
   useEffect(() => {
     if (index == steps.length - 1) return;
-    setTimeout(
+    const timer = window.setTimeout(
       () => {
-        setIndex(index + 1);
+        setIndex((prev) => Math.min(prev + 1, steps.length - 1));
       },
       index == 0 ? 1000 : 150
     );
+    return () => window.clearTimeout(timer);
   }, [index]);
 
   const initialPath = `M0 0 L${dimension.width} 0 L${dimension.width} ${dimension.height
@@ -46,11 +55,11 @@ export default function Index() {
   const curve = {
     initial: {
       d: initialPath,
-      transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] as const },
+      transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] as const },
     },
     exit: {
       d: targetPath,
-      transition: { duration: 0.7, ease: [0.76, 0, 0.24, 1] as const, delay: 0.3 },
+      transition: { duration: 0.65, ease: [0.76, 0, 0.24, 1] as const, delay: 0.15 },
     },
   };
 
@@ -59,6 +68,7 @@ export default function Index() {
       variants={slideUp}
       initial="initial"
       exit="exit"
+      style={{ pointerEvents: isLoading ? "auto" : "none" }}
       className={styles.introduction}
     >
       {dimension.width > 0 && (
@@ -66,7 +76,7 @@ export default function Index() {
           <motion.p variants={opacity} initial="initial" animate="enter">
             {(loadingPercent - (loadingPercent % 5)).toFixed(0)} %
           </motion.p>
-          <svg>
+          <svg aria-hidden="true">
             <motion.path
               variants={curve}
               initial="initial"

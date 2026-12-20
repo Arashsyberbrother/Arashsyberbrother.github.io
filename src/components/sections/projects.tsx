@@ -16,6 +16,7 @@ import { SectionHeader } from "./section-header";
 
 import SectionWrapper from "../ui/section-wrapper";
 import ScrollingPreview from "../scrolling-preview";
+import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 const ProjectsSection = () => {
   return (
@@ -32,24 +33,25 @@ const ProjectsSection = () => {
 
 const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
   const [isHovered, setIsHovered] = useState(false);
+  const { reducedMotion } = usePerfProfile();
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: "some" }}
       transition={{
-        duration: 0.5,
-        delay: Math.min((index % 3) * 0.07, 0.21),
+        duration: reducedMotion ? 0 : 0.5,
+        delay: reducedMotion ? 0 : Math.min((index % 3) * 0.07, 0.21),
         ease: [0.22, 1, 0.36, 1],
       }}
-      whileTap={{ scale: 0.985 }}
+      whileTap={reducedMotion ? undefined : { scale: 0.985 }}
       className="flex items-center justify-center"
     >
       <ResponsiveDialog>
         <ResponsiveDialogTrigger className="bg-transparent flex justify-center w-full">
           <div
-            className="group relative w-full max-w-[400px] h-auto rounded-lg overflow-hidden ring-1 ring-white/5"
+            className="group relative w-full max-w-[400px] h-auto rounded-lg overflow-hidden ring-1 ring-border/60"
             style={{ aspectRatio: "3/2" }}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}

@@ -21,13 +21,13 @@ export const GRAPHICS_LEVELS: readonly GraphicsSettings[] = [
   { ...BASIC, lighting: true, shadows: true, softShadows: true, ao: true, bloom: true },
 ];
 
-export const INITIAL_GRAPHICS_LEVEL = 1;
+export const INITIAL_GRAPHICS_LEVEL = 2;
 export type FrameReading = { mean: number; p95: number };
 
 /** Only active-motion windows reach this controller. Failed upgrades stay capped for this visit. */
-export function createAdaptiveQuality() {
-  let level = INITIAL_GRAPHICS_LEVEL;
-  let ceiling = GRAPHICS_LEVELS.length - 1;
+export function createAdaptiveQuality(maxLevel = GRAPHICS_LEVELS.length - 1) {
+  let level = Math.min(INITIAL_GRAPHICS_LEVEL, maxLevel);
+  let ceiling = Math.min(GRAPHICS_LEVELS.length - 1, maxLevel);
   let healthy = 0;
   let slow = 0;
   return {

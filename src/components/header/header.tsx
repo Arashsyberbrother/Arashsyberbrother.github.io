@@ -12,6 +12,7 @@ import { Button } from "../ui/button";
 import { config } from "@/data/config";
 import OnlineUsers from "../realtime/online-users";
 import { GameTrigger } from "../game/game-trigger";
+import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 interface HeaderProps {
   loader?: boolean;
@@ -22,27 +23,32 @@ interface HeaderProps {
 const Header = ({ loader, githubStars }: HeaderProps) => {
   const [isActive, setIsActive] = useState<boolean>(false);
   const isHome = usePathname() === "/";
+  const { isMobile, reducedMotion } = usePerfProfile();
+  const shouldSlideIn = Boolean(loader) && !isMobile && !reducedMotion;
+
   return (
     <motion.header
       className={cn(
         styles.header,
-        "transition-colors delay-100 duration-500 ease-in z-[1000]"
+        "transition-colors delay-100 duration-500 ease-in z-[1000] max-w-full"
       )}
       style={{
         background: isActive ? "hsl(var(--background) / .8)" : "transparent",
         // backgroundImage:
         //   "linear-gradient(0deg, rgba(0, 0, 0, 0), rgb(0, 0, 0))",
       }}
-      initial={{
-        y: -80,
-      }}
+      initial={shouldSlideIn ? { y: -80 } : false}
       animate={{
         y: 0,
       }}
-      transition={{
-        delay: loader ? 3.5 : 0, // 3.5 for loading, .5 can be added for delay
-        duration: 0.8,
-      }}
+      transition={
+        shouldSlideIn
+          ? {
+              delay: 3.5,
+              duration: 0.8,
+            }
+          : { duration: 0 }
+      }
     >
       {/* <div
         className="absolute inset-0 "

@@ -47,30 +47,34 @@ function Preloader({ children, disabled = false }: PreloaderProps) {
 
   const [isLoading, setIsLoading] = useState(!skip);
   const [loadingPercent, setLoadingPercent] = useState(skip ? 100 : 0);
-  const loadingTween = useRef<gsap.core.Tween>(null);
+  const loadingTween = useRef<gsap.core.Tween | null>(null);
 
-  // The splash exists only to mask the Chibi 3D scene loading. On low-end /
-  // reduced-motion devices that scene is never loaded, so its onLoad (which
-  // normally dismisses the splash) never fires — bypass immediately instead of
-  // leaving the page stuck behind the loader.
-  const { disable3D, isMobile, ready: perfReady } = usePerfProfile();
+  // The splash exists only to mask desktop Chibi 3D scene loading. On mobile
+  // (<= 768px), reduced-motion, or when 3D is disabled we never mount <Loader />
+  // and never run the 2.5s tween so first paint is immediate and nothing can
+  // overlap the header.
+  const { disable3D, isMobile, reducedMotion, ready: perfReady } =
+    usePerfProfile();
+  const bypassed = skip || !perfReady || isMobile || reducedMotion || disable3D;
+  const shouldShowLoader = isLoading && !bypassed;
 
   const bypassLoading = useCallback(() => {
     loadingTween.current?.progress(0.99).kill();
+    loadingTween.current = null;
     setLoadingPercent(100);
     setIsLoading(false);
   }, []);
 
   useEffect(() => {
-    if (typeof window !== "undefined" && window.innerWidth <= 768) {
+    if (!perfReady) return;
+    if (skip || isMobile || reducedMotion || disable3D) {
       bypassLoading();
-      return;
     }
-    if (perfReady && (disable3D || isMobile)) bypassLoading();
-  }, [perfReady, disable3D, isMobile, bypassLoading]);
+  }, [perfReady, skip, isMobile, reducedMotion, disable3D, bypassLoading]);
+
   const loadingPercentRef = useRef<{ value: number }>({ value: 0 });
   useEffect(() => {
-    if (skip) return;
+    if (bypassed || !isLoading) return;
     loadingTween.current = gsap.to(loadingPercentRef.current, {
       value: 100,
       duration: LOADING_TIME,
@@ -84,14 +88,17 @@ function Preloader({ children, disabled = false }: PreloaderProps) {
     });
     return () => {
       loadingTween.current?.kill();
+      loadingTween.current = null;
     };
-  }, [skip]);
+  }, [bypassed, isLoading]);
 
   return (
     <preloaderContext.Provider
-      value={{ isLoading, bypassLoading, loadingPercent }}
+      value={{ isLoading: shouldShowLoader, bypassLoading, loadingPercent }}
     >
-      <AnimatePresence mode="wait">{isLoading && <Loader />}</AnimatePresence>
+      <AnimatePresence mode="wait">
+        {shouldShowLoader && <Loader />}
+      </AnimatePresence>
       {children}
     </preloaderContext.Provider>
   );

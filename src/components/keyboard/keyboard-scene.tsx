@@ -13,6 +13,7 @@ import { useAdaptiveGraphics } from "./use-adaptive-graphics";
 import { useKeyboardCounts } from "./use-keyboard-counts";
 import { keyWear } from "./wear";
 import { createCounterMotion } from "./counter-motion";
+import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 const SceneCanvas = memo(ChibiScene);
 const SCENE_STYLE: CSSProperties = {
@@ -20,10 +21,12 @@ const SCENE_STYLE: CSSProperties = {
   inset: 0,
   width: "100vw",
   height: "100dvh",
+  touchAction: "pan-y",
 };
 
 export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const { isLoading, bypassLoading } = usePreloader();
+  const { isMobile, reducedMotion } = usePerfProfile();
   const api = useRef<ChibiSceneApi>(null);
   const failed = useRef(false);
   const motion = useRef<ReturnType<typeof createKeyboardMotion> | null>(null);
@@ -32,11 +35,19 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
   const ready = loadVersion > 0;
   const [section, setSection] = useState<KeyboardSection>("hero");
   const [selected, setSelected] = useState<KeyboardSkill | null>(null);
+  const [offscreenMobile, setOffscreenMobile] = useState(false);
+  const [docHidden, setDocHidden] = useState(
+    () => typeof document !== "undefined" && document.hidden
+  );
+  const suspended = docHidden || (isMobile && offscreenMobile);
   const playSound = useKeyboardSounds();
   const scene = useMemo(() => createKeyboardScene(Object.values(SKILLS).map((skill) => ({
     ...skill, icon: skill.keyboardIcon ?? skill.icon,
   }))), []);
-  const { settings: graphics, markActive } = useAdaptiveGraphics(ready && !isLoading);
+  const { settings: graphics, markActive } = useAdaptiveGraphics(
+    ready && !isLoading && !suspended,
+    isMobile
+  );
   const { shadows, softShadows, ao, bloom, lighting } = graphics;
   const environment = useMemo(() => ({
     ...scene.document.environment,
@@ -169,8 +180,52 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
     };
   }, [input]);
 
+  useEffect(() => {
+    const onVisibility = () => setDocHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile || typeof IntersectionObserver === "undefined") {
+      setOffscreenMobile(false);
+      return;
+    }
+    const targets = ["hero", "skills"]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    if (!targets.length) return;
+
+    const visible = new Set<Element>(targets);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        setOffscreenMobile(visible.size === 0);
+      },
+      { rootMargin: "120px 0px" }
+    );
+    targets.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [isMobile]);
+
+  useEffect(() => {
+    if (!ready) return;
+    motion.current?.setSuspended(suspended);
+    api.current?.setPaused(suspended);
+  }, [ready, suspended]);
+
   return (
-    <>
+    <div
+      className={
+        isMobile && offscreenMobile
+          ? "fixed inset-0 z-[1] pointer-events-none opacity-0 transition-opacity duration-300"
+          : "fixed inset-0 z-[1] opacity-100 transition-opacity duration-300"
+      }
+      style={{ touchAction: "pan-y" }}
+    >
       <SceneCanvas
         document={scene.document}
         environment={environment}
@@ -181,13 +236,15 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
         transparent
         orbit={false}
         orthographic
+        pauseWhenOffscreen={!suspended}
+        reducedMotion={reducedMotion}
         pointerTargets={scene.pointerTargets}
         onPointerEvent={onPointerEvent}
         onLoad={onLoad}
         onError={onError}
         onEvent={onEvent}
       />
-      {section === "skills" && ready && (
+      {section === "skills" && ready && !isMobile && (
         <div className="pointer-events-none fixed inset-x-4 bottom-8 z-20 text-center text-foreground">
           <p className="sr-only">{available ? `${total.toLocaleString("en-US")} keyboard presses by all visitors` : "Shared keyboard count unavailable"}</p>
           <div aria-live="polite" className="sr-only">
@@ -206,6 +263,6 @@ export default function KeyboardScene({ maxDpr }: { maxDpr: number }) {
           </a>
         </div>
       )}
-    </>
+    </div>
   );
 }

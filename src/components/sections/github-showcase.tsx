@@ -8,7 +8,6 @@ import {
   GitFork,
   ExternalLink,
   Code2,
-  Copy,
   Check,
   Terminal,
   BookOpen,
@@ -20,6 +19,7 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { config } from "@/data/config";
+import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 type GitHubUser = {
   login: string;
@@ -176,6 +176,7 @@ const LANG_COLORS: Record<string, string> = {
 };
 
 export default function GithubShowcaseSection() {
+  const { reducedMotion } = usePerfProfile();
   const [user, setUser] = useState<GitHubUser>(FALLBACK_USER);
   const [repos, setRepos] = useState<GitHubRepo[]>(FALLBACK_REPOS);
   const [selectedLang, setSelectedLang] = useState<string>("All");
@@ -253,7 +254,7 @@ export default function GithubShowcaseSection() {
       />
 
       {/* Profile Summary Banner */}
-      <Card className="mb-10 overflow-hidden border-border/70 bg-card/70 backdrop-blur-md">
+      <Card className="mb-10 overflow-hidden border-border/70 bg-card/90 md:bg-card/70 md:backdrop-blur-md">
         <div className="relative h-32 md:h-44 w-full overflow-hidden border-b border-border/60 bg-slate-950">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -265,7 +266,7 @@ export default function GithubShowcaseSection() {
           <div className="absolute top-3 right-3">
             <Badge
               variant="secondary"
-              className="gap-1.5 font-mono text-[11px] backdrop-blur-md"
+              className="gap-1.5 font-mono text-[11px] bg-secondary/90 md:backdrop-blur-md"
             >
               <span
                 className={`size-2 rounded-full ${
@@ -384,17 +385,17 @@ export default function GithubShowcaseSection() {
             <motion.div
               key={repo.id}
               className="min-w-0"
-              initial={{ opacity: 0, y: 14 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.08 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{
-                duration: 0.45,
-                delay: Math.min((idx % 3) * 0.05, 0.2),
+                duration: reducedMotion ? 0 : 0.45,
+                delay: reducedMotion ? 0 : Math.min((idx % 3) * 0.05, 0.2),
                 ease: [0.22, 1, 0.36, 1],
               }}
-              whileTap={{ scale: 0.985 }}
+              whileTap={reducedMotion ? undefined : { scale: 0.985 }}
             >
-              <Card className="h-full overflow-hidden flex flex-col justify-between border-border/70 bg-card/70 backdrop-blur-sm hover:border-primary/40 transition-colors">
+              <Card className="h-full overflow-hidden flex flex-col justify-between border-border/70 bg-card/90 md:bg-card/70 md:backdrop-blur-sm hover:border-primary/40 transition-colors">
                 <CardHeader className="pb-3">
                   <div className="flex items-start justify-between gap-2">
                     <Link
@@ -446,10 +447,10 @@ export default function GithubShowcaseSection() {
                         onClick={() => copyClone(repo.name)}
                         title="Copy git clone command"
                         aria-label={`Copy git clone command for ${repo.name}`}
-                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 hover:bg-secondary text-foreground/80 transition-colors"
+                        className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md px-2.5 py-1.5 hover:bg-secondary text-foreground/85 transition-colors"
                       >
                         {copiedCmd === repo.name ? (
-                          <Check className="size-3.5 text-emerald-400" />
+                          <Check className="size-3.5 text-emerald-500" />
                         ) : (
                           <Terminal className="size-3.5" />
                         )}
@@ -460,9 +461,8 @@ export default function GithubShowcaseSection() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Open ${repo.name} on GitHub`}
-                        className="inline-flex items-center rounded-md p-1 hover:bg-secondary text-foreground/80 transition-colors"
+                        className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-md p-2 hover:bg-secondary text-foreground/85 transition-colors"
                       >
-                        <Copy className="hidden" />
                         <ExternalLink className="size-3.5" />
                       </Link>
                     </div>

@@ -1,6 +1,8 @@
 .introduction {
   height: 100dvh;
   width: 100dvw;
+  top: 0;
+  left: 0;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;
@@ -13,8 +15,11 @@
   svg {
     position: absolute;
     top: 0;
+    left: 0;
+    right: 0;
     width: 100%;
     height: calc(100% + 300px);
+    pointer-events: none;
     path {
       fill: hsl(var(--background));
     }

@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 export default function MotionPreferences({ children }: { children: React.ReactNode }) {
-  const { reducedMotion, ready } = usePerfProfile();
+  const { reducedMotion, motionEnabled, ready } = usePerfProfile();
 
   useEffect(() => {
     if (!ready) return;
@@ -15,9 +15,15 @@ export default function MotionPreferences({ children }: { children: React.ReactN
     };
   }, [ready, reducedMotion]);
 
+  const configReducedMotion = reducedMotion
+    ? "always"
+    : motionEnabled
+      ? "never"
+      : "user";
+
   return (
     <MotionConfig
-      reducedMotion={ready ? (reducedMotion ? "always" : "never") : "user"}
+      reducedMotion={configReducedMotion}
       transition={{ ease: [0.22, 1, 0.36, 1] }}
     >
       {children}

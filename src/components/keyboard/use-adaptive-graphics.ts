@@ -3,11 +3,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createAdaptiveQuality, GRAPHICS_LEVELS, INITIAL_GRAPHICS_LEVEL } from "./adaptive-graphics";
 
-export function useAdaptiveGraphics(ready: boolean) {
-  const [level, setLevel] = useState(INITIAL_GRAPHICS_LEVEL);
+export function useAdaptiveGraphics(ready: boolean, isMobile = false) {
+  const maxLevel = isMobile ? 2 : GRAPHICS_LEVELS.length - 1;
+  const [level, setLevel] = useState(() =>
+    Math.min(INITIAL_GRAPHICS_LEVEL, maxLevel)
+  );
   const activeUntil = useRef(0);
   const wake = useRef<(() => void) | null>(null);
-  const controller = useRef(createAdaptiveQuality());
+  const controller = useRef(createAdaptiveQuality(maxLevel));
+
+  useEffect(() => {
+    controller.current = createAdaptiveQuality(maxLevel);
+    setLevel((prev) => Math.min(prev, maxLevel));
+  }, [maxLevel]);
   const markActive = useCallback(() => {
     activeUntil.current = performance.now() + 250;
     wake.current?.();

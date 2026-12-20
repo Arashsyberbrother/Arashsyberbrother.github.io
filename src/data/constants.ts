@@ -46,7 +46,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Primary research language for ODE/PDE solvers, neutronics, and AI pipelines.",
     color: "#3776ab",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+    icon: "/assets/keyboard/logos/python.svg",
     keyboardIcon: "/assets/keyboard/logos/python.svg",
     keyboardColor: "#2b5b84",
   },
@@ -57,7 +57,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Vectorized linear algebra and finite-difference grids at the core of every simulation.",
     color: "#4dabcf",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg",
+    icon: "/assets/keyboard/logos/numpy.svg",
     keyboardIcon: "/assets/keyboard/logos/numpy.svg",
     keyboardColor: "#013243",
   },
@@ -79,7 +79,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Autograd PDE residuals for Physics-Informed Neural Networks (PINNs) & vision models.",
     color: "#ee4c2c",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg",
+    icon: "/assets/keyboard/logos/pytorch.svg",
     keyboardIcon: "/assets/keyboard/logos/pytorch.svg",
     keyboardColor: "#d94126",
   },
@@ -90,7 +90,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Publication-grade reactor flux profiles, transient curves, and convergence error plots.",
     color: "#11557c",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matplotlib/matplotlib-original.svg",
+    icon: "/assets/keyboard/logos/matplotlib.svg",
     keyboardIcon: "/assets/keyboard/logos/matplotlib.svg",
     keyboardColor: "#11557c",
   },
@@ -101,7 +101,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "119+ automated verification tests across PRKE, neutron diffusion, and PINN benchmarks.",
     color: "#0a9edc",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytest/pytest-original.svg",
+    icon: "/assets/keyboard/logos/pytest.svg",
     keyboardIcon: "/assets/keyboard/logos/pytest.svg",
     keyboardColor: "#0a84c1",
   },
@@ -112,7 +112,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Perspective rectification, ROI cropping, and preprocessing for Iranian LPR.",
     color: "#5c3ee8",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg",
+    icon: "/assets/keyboard/logos/opencv.svg",
     keyboardIcon: "/assets/keyboard/logos/opencv.svg",
     keyboardColor: "#4c2fd6",
   },
@@ -123,7 +123,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Interactive notebooks for YOLO11 training, ablation experiments, and numerical exploration.",
     color: "#f37626",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jupyter/jupyter-original.svg",
+    icon: "/assets/keyboard/logos/jupyter.svg",
     keyboardIcon: "/assets/keyboard/logos/jupyter.svg",
     keyboardColor: "#e66718",
   },
@@ -134,7 +134,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "High-throughput Python inference APIs serving computer vision and simulation endpoints.",
     color: "#009688",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
+    icon: "/assets/keyboard/logos/fastapi.svg",
     keyboardIcon: "/assets/keyboard/logos/fastapi.svg",
     keyboardColor: "#008275",
   },
@@ -145,7 +145,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "High-performance numerical kernels and systems foundations.",
     color: "#00599c",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
+    icon: "/assets/keyboard/logos/cpp.svg",
     keyboardIcon: "/assets/keyboard/logos/cpp.svg",
     keyboardColor: "#004e8c",
   },
@@ -156,7 +156,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Typesetting reactor kinetics derivations, boundary-value proofs, and technical reports.",
     color: "#008080",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/latex/latex-original.svg",
+    icon: "/assets/keyboard/logos/latex.svg",
     keyboardIcon: "/assets/keyboard/logos/latex.svg",
     keyboardColor: "#006b6b",
   },
@@ -167,7 +167,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Scientific machine learning, Neural ODEs, and AI-assisted numerical verification.",
     color: "#d97757",
-    icon: "https://cdn.simpleicons.org/claude/D97757",
+    icon: "/assets/keyboard/logos/claude.svg",
     keyboardIcon: "/assets/keyboard/logos/claude.svg",
     keyboardColor: "#d97757",
   },
@@ -178,7 +178,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Type-safe web interfaces for interactive scientific visualizations and developer tools.",
     color: "#007acc",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+    icon: "/assets/keyboard/logos/ts.svg",
     keyboardIcon: "/assets/keyboard/logos/ts.svg",
     keyboardColor: "#008fd5",
   },
@@ -189,7 +189,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "WebGL shaders, DOM animations, and browser-native interactive tools.",
     color: "#f0db4f",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+    icon: "/assets/keyboard/logos/js.svg",
     keyboardIcon: "/assets/keyboard/logos/js.svg",
     keyboardColor: "#ff9408",
   },
@@ -200,7 +200,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Component-driven scientific dashboards and React Three Fiber 3D scenes.",
     color: "#61dafb",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+    icon: "/assets/keyboard/logos/react.svg",
     keyboardIcon: "/assets/keyboard/logos/react.svg",
     keyboardColor: "#00cce8",
   },
@@ -211,7 +211,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Full-stack App Router architecture with server-cached GitHub API integrations.",
     color: "#ffffff",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+    icon: "/assets/keyboard/logos/nextjs.svg",
     keyboardIcon: "/assets/keyboard/logos/nextjs.svg",
     keyboardColor: "#333537",
   },
@@ -222,7 +222,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Precision dark-mode design systems and responsive scientific UI layouts.",
     color: "#38bdf8",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg",
+    icon: "/assets/keyboard/logos/tailwind.svg",
     keyboardIcon: "/assets/keyboard/logos/tailwind.svg",
     keyboardColor: "#00bfd8",
   },
@@ -233,7 +233,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Tooling, build pipelines, and full-stack TypeScript runtimes.",
     color: "#6cc24a",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+    icon: "/assets/keyboard/logos/nodejs.svg",
     keyboardIcon: "/assets/keyboard/logos/nodejs.svg",
     keyboardColor: "#00952c",
   },
@@ -244,7 +244,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "CLI workflows, compute environments, and reproducible shell automation.",
     color: "#ffffff",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",
+    icon: "/assets/keyboard/logos/linux.svg",
     keyboardIcon: "/assets/keyboard/logos/linux.svg",
     keyboardColor: "#333537",
   },
@@ -255,7 +255,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Structured research repositories, CI verification workflows, and clean commit history.",
     color: "#f1502f",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+    icon: "/assets/keyboard/logos/git.svg",
     keyboardIcon: "/assets/keyboard/logos/git.svg",
     keyboardColor: "#ff4622",
   },
@@ -266,7 +266,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Containerized simulation environments and reproducible deployment targets.",
     color: "#2496ed",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+    icon: "/assets/keyboard/logos/docker.svg",
     keyboardIcon: "/assets/keyboard/logos/docker.svg",
     keyboardColor: "#009fe8",
   },
@@ -277,7 +277,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Structured telemetry, experiment logging, and application persistence.",
     color: "#336791",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+    icon: "/assets/keyboard/logos/postgres.svg",
     keyboardIcon: "/assets/keyboard/logos/postgres.svg",
     keyboardColor: "#146888",
   },
@@ -288,7 +288,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Fast keyboard-driven editing across remote compute servers and local repos.",
     color: "#019733",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vim/vim-original.svg",
+    icon: "/assets/keyboard/logos/vim.svg",
     keyboardIcon: "/assets/keyboard/logos/vim.svg",
     keyboardColor: "#009f18",
   },
@@ -299,7 +299,7 @@ export const SKILLS: Record<SkillNames, Skill> = {
     shortDescription:
       "Primary IDE for Python debugging, Jupyter notebooks, and Next.js engineering.",
     color: "#007acc",
-    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
+    icon: "/assets/keyboard/logos/vscode.svg",
     keyboardIcon: "/assets/keyboard/logos/vscode.svg",
     keyboardColor: "#0066b8",
   },

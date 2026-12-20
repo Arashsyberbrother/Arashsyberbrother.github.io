@@ -22,39 +22,26 @@ interface BlurIntProps {
 export const BlurIn = ({
   children,
   className,
-  variant,
   delay = 0,
-  duration = 0.75,
+  duration = 0.65,
 }: BlurIntProps) => {
-  const { reducedMotion, isMobile } = usePerfProfile();
-  const defaultVariants = isMobile
-    ? {
-        hidden: { opacity: 0, y: 14 },
-        visible: { opacity: 1, y: 0 },
-      }
-    : {
-        hidden: { filter: "blur(8px)", opacity: 0, y: 8 },
-        visible: { filter: "blur(0px)", opacity: 1, y: 0 },
-      };
-
-  const combinedVariants = reducedMotion
-    ? { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0 } }
-    : variant || defaultVariants;
+  const { reducedMotion } = usePerfProfile();
 
   return (
-    <motion.div
-      initial={reducedMotion ? false : "hidden"}
-      animate="visible"
-      transition={{
-        duration: reducedMotion ? 0 : isMobile ? 0.6 : duration,
-        delay: reducedMotion ? 0 : delay,
-        ease: SOFT_EASE,
-      }}
-      variants={combinedVariants}
-      className={cn(className)}
+    <div
+      style={
+        reducedMotion
+          ? { opacity: 1, filter: "none" }
+          : {
+              animationDelay: `${delay}s`,
+              animationDuration: `${duration}s`,
+              filter: "none",
+            }
+      }
+      className={cn(!reducedMotion && "hero-soft-rise", className)}
     >
       {children}
-    </motion.div>
+    </div>
   );
 };
 
@@ -75,12 +62,12 @@ export const BoxReveal = ({
   delay = 0,
   once = true,
 }: BoxRevealProps) => {
-  const { reducedMotion, isMobile } = usePerfProfile();
+  const { reducedMotion } = usePerfProfile();
   const mainControls = useAnimation();
   const slideControls = useAnimation();
 
   const ref = useRef(null);
-  const isInView = useInView(ref, { once, amount: 0.1 });
+  const isInView = useInView(ref, { once, amount: 0.05 });
 
   useEffect(() => {
     if (reducedMotion) {
@@ -94,16 +81,16 @@ export const BoxReveal = ({
     }
   }, [isInView, mainControls, slideControls, reducedMotion]);
 
-  const effectiveDuration = duration ?? (isMobile ? 0.55 : 0.6);
+  const effectiveDuration = duration ?? 0.55;
 
   return (
     <div ref={ref} style={{ position: "relative", width, overflow: "hidden" }}>
       <motion.div
         variants={{
-          hidden: { opacity: reducedMotion ? 1 : 0, y: reducedMotion ? 0 : isMobile ? 20 : 48 },
+          hidden: { opacity: reducedMotion ? 1 : 0, y: reducedMotion ? 0 : 18 },
           visible: { opacity: 1, y: 0 },
         }}
-        initial={reducedMotion ? "visible" : "hidden"}
+        initial={false}
         animate={mainControls}
         transition={{
           duration: reducedMotion ? 0 : effectiveDuration,
@@ -114,18 +101,18 @@ export const BoxReveal = ({
         {children}
       </motion.div>
 
-      {!isMobile && (
+      {boxColor && !reducedMotion && (
         <motion.div
           variants={{
             hidden: { left: 0 },
             visible: { left: "100%" },
           }}
-          initial={reducedMotion ? "visible" : "hidden"}
+          initial="hidden"
           animate={slideControls}
           transition={{
-            duration: reducedMotion ? 0 : effectiveDuration,
+            duration: effectiveDuration,
             ease: SOFT_EASE,
-            delay: reducedMotion ? 0 : delay,
+            delay,
           }}
           style={{
             position: "absolute",
@@ -134,7 +121,7 @@ export const BoxReveal = ({
             left: 0,
             right: 0,
             zIndex: 20,
-            background: boxColor ? boxColor : "#ffffff00",
+            background: boxColor,
           }}
         />
       )}

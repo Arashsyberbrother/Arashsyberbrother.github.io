@@ -1,3 +1,5 @@
+"use client";
+
 import { EXPERIENCE, SkillNames, SKILLS } from "@/data/constants";
 import { SectionHeader } from "./section-header";
 import { Badge } from "../ui/badge";
@@ -5,10 +7,12 @@ import { cn } from "@/lib/utils";
 import SectionWrapper from "../ui/section-wrapper";
 import { motion } from "motion/react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { usePerfProfile } from "@/hooks/use-perf-profile";
 
 const ExperienceSection = () => {
   return (
     <SectionWrapper
+      id="experience"
       className="flex flex-col items-center justify-center min-h-fit md:min-h-[120vh] py-14 md:py-20"
     >
       <div className="w-full max-w-4xl px-4 md:px-8 mx-auto">
@@ -41,16 +45,17 @@ const ExperienceCard = ({
   experience: (typeof EXPERIENCE)[0];
   index: number;
 }) => {
+  const { reducedMotion } = usePerfProfile();
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={reducedMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{
-        duration: 0.55,
-        delay: index * 0.08,
+        duration: reducedMotion ? 0 : 0.55,
+        delay: reducedMotion ? 0 : index * 0.08,
         ease: [0.22, 1, 0.36, 1],
       }}
-      viewport={{ once: true, amount: 0.12 }}
+      viewport={{ once: true, amount: "some" }}
     >
       <Card
         className={cn(
@@ -119,11 +124,20 @@ const ExperienceCard = ({
                   variant="outline"
                   className="gap-1.5 text-xs font-normal text-muted-foreground bg-secondary/30 border-transparent"
                 >
-                  {/* mono until card hover -> less noise across 10+ logos */}
-                  <img
-                    src={skill.icon}
-                    alt=""
-                    className="w-3.5 h-3.5 object-contain grayscale opacity-60 transition duration-300 group-hover:grayscale-0 group-hover:opacity-100"
+                  {/* mono mask keeps local SVGs theme-contrasted in light & dark modes */}
+                  <span
+                    aria-hidden="true"
+                    className="w-3.5 h-3.5 shrink-0 bg-current opacity-65 transition-opacity duration-300 group-hover:opacity-100"
+                    style={{
+                      WebkitMaskImage: `url(${skill.icon})`,
+                      maskImage: `url(${skill.icon})`,
+                      WebkitMaskRepeat: "no-repeat",
+                      maskRepeat: "no-repeat",
+                      WebkitMaskPosition: "center",
+                      maskPosition: "center",
+                      WebkitMaskSize: "contain",
+                      maskSize: "contain",
+                    }}
                   />
                   {skill.label}
                 </Badge>

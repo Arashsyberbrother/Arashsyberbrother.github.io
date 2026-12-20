@@ -32,18 +32,6 @@ function SceneSession({ maxDpr }: { maxDpr: number }) {
   const { bypassLoading } = usePreloader();
 
   useEffect(() => {
-    let context: WebGLRenderingContext | WebGL2RenderingContext | null = null;
-    try {
-      const canvas = document.createElement("canvas");
-      context = canvas.getContext("webgl2") || canvas.getContext("webgl");
-    } catch {
-      // Browser policy or driver failures can throw instead of returning null.
-    }
-    if (!context) {
-      setSceneStatus("failed");
-      return () => setSceneStatus("idle");
-    }
-    context.getExtension("WEBGL_lose_context")?.loseContext();
     setSceneStatus("loading");
     return () => setSceneStatus("idle");
   }, []);

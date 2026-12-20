@@ -57,18 +57,13 @@ const Frame = ({
       className="block h-auto w-full"
     />
 
-    {/* zoom affordance — revealed on hover only, never blurs the image */}
-    <motion.span
-      variants={{
-        idle: { opacity: 0, y: 8, scale: 0.96 },
-        hover: { opacity: 1, y: 0, scale: 1 },
-      }}
-      transition={spring}
-      className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-3 py-1.5 text-xs font-mono text-white/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md"
+    {/* zoom affordance — always discoverable on touch, revealed on hover on desktop */}
+    <span
+      className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full border border-white/15 bg-black/65 px-3 py-1.5 text-xs font-mono text-white/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] md:backdrop-blur-md opacity-90 translate-y-0 md:opacity-0 md:translate-y-2 md:group-hover/frame:opacity-100 md:group-hover/frame:translate-y-0 transition-all duration-200"
     >
       <Maximize2 className="h-3.5 w-3.5" strokeWidth={2} />
       Expand
-    </motion.span>
+    </span>
   </motion.button>
 );
 

@@ -28,8 +28,8 @@ const ContactSection = () => {
           </>
         }
       />
-      <div className="grid grid-cols-1 md:grid-cols-2 z-[9999]">
-        <Card className="w-full max-w-2xl bg-white/70 dark:bg-black/70 backdrop-blur-sm rounded-xl mt-4 md:mt-14">
+      <div className="grid grid-cols-1 md:grid-cols-2 relative z-10">
+        <Card className="w-full max-w-2xl bg-card/90 md:bg-card/70 md:backdrop-blur-sm rounded-xl mt-4 md:mt-14">
           <CardHeader>
             <CardTitle className="text-2xl sm:text-4xl">Contact Form</CardTitle>
             <CardDescription className="break-words">

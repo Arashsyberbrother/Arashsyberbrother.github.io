@@ -32,7 +32,7 @@ export default function AppOverlays() {
       {!disableDecorative && !isMobile && <EasterEggs />}
       {!isResume && !disableDecorative && !isMobile && <ElasticCursor />}
       {isHome && !isMobile && <RadialMenu />}
-      {isHome && !isMobile && <MotionNudge />}
+      {isHome && <MotionNudge />}
       <DomainNotice />
       <Analytics />
     </>

@@ -1,7 +1,6 @@
 "use client";
 
-import { useInView } from "motion/react";
-import React, { useRef } from "react";
+import React from "react";
 import { Button } from "../ui/button";
 import { SiGithub } from "react-icons/si";
 import { Mail, FolderGit2 } from "lucide-react";
@@ -27,26 +26,23 @@ const BUTTONS = [
 ];
 
 const SocialMediaButtons = () => {
-  const ref = useRef<HTMLDivElement>(null);
-  const show = useInView(ref, { once: true });
   return (
-    <div ref={ref} className="z-10 flex items-center gap-1">
-      {show &&
-        BUTTONS.map((button) => (
-          <Link
-            href={button.href}
-            key={button.name}
-            target={button.href.startsWith("http") ? "_blank" : undefined}
-            rel={
-              button.href.startsWith("http") ? "noopener noreferrer" : undefined
-            }
-            aria-label={button.name}
-          >
-            <Button variant={"ghost"} size="icon" aria-label={button.name}>
-              {button.icon}
-            </Button>
-          </Link>
-        ))}
+    <div className="z-10 flex items-center gap-1">
+      {BUTTONS.map((button) => (
+        <Link
+          href={button.href}
+          key={button.name}
+          target={button.href.startsWith("http") ? "_blank" : undefined}
+          rel={
+            button.href.startsWith("http") ? "noopener noreferrer" : undefined
+          }
+          aria-label={button.name}
+        >
+          <Button variant={"ghost"} size="icon" aria-label={button.name}>
+            {button.icon}
+          </Button>
+        </Link>
+      ))}
     </div>
   );
 };
